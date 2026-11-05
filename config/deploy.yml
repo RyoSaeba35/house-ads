@@ -1,0 +1,56 @@
+service: house-ads
+image: ryosaeba35/house-ads
+
+servers:
+  web:
+    - 84.235.238.72
+
+ssh:
+  user: ubuntu
+
+proxy:
+  ssl: true
+  host: ads.galernestudio.com
+
+registry:
+  server: ghcr.io
+  username: ryosaeba35
+  password:
+    - KAMAL_REGISTRY_PASSWORD
+
+env:
+  secret:
+    - SECRET_KEY_BASE
+    - DATABASE_URL
+    - ADMIN_USER
+    - ADMIN_PASSWORD
+    - WASABI_ACCESS_KEY_ID
+    - WASABI_SECRET_ACCESS_KEY
+  clear:
+    ACTIVE_STORAGE_SERVICE: wasabi
+    WASABI_BUCKET: '<%= ENV.fetch("WASABI_BUCKET") %>'
+    WASABI_REGION: '<%= ENV.fetch("WASABI_REGION") %>'
+
+aliases:
+  console: app exec --interactive --reuse "bin/rails console"
+  shell: app exec --interactive --reuse "bash"
+  logs: app logs -f
+
+asset_path: /rails/public/assets
+
+builder:
+  arch: arm64
+  remote: ssh://ubuntu@84.235.238.72
+
+accessories:
+  db:
+    image: postgres:18
+    host: 84.235.238.72
+    env:
+      clear:
+        POSTGRES_USER: houseads
+        POSTGRES_DB: house_ads_production
+      secret:
+        - POSTGRES_PASSWORD
+    directories:
+      - data:/var/lib/postgresql
