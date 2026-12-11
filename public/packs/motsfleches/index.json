@@ -1,0 +1,20 @@
+{
+ "packs": [
+  {
+   "id": "difficile-1",
+   "title": "Difficile (10 grilles)",
+   "level": "difficile",
+   "version": 1,
+   "count": 10,
+   "file": "difficile-1.json"
+  },
+  {
+   "id": "moyen-2",
+   "title": "Moyen (10 grilles)",
+   "level": "moyen",
+   "version": 1,
+   "count": 10,
+   "file": "moyen-2.json"
+  }
+ ]
+}
