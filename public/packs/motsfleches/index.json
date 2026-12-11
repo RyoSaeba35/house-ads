@@ -17,12 +17,28 @@
    "file": "difficile-2.json"
   },
   {
+   "id": "difficile-3",
+   "title": "Difficile (20 grilles)",
+   "level": "difficile",
+   "version": 1,
+   "count": 20,
+   "file": "difficile-3.json"
+  },
+  {
    "id": "facile-2",
    "title": "Facile (20 grilles)",
    "level": "facile",
    "version": 1,
    "count": 20,
    "file": "facile-2.json"
+  },
+  {
+   "id": "facile-3",
+   "title": "Facile (20 grilles)",
+   "level": "facile",
+   "version": 1,
+   "count": 20,
+   "file": "facile-3.json"
   },
   {
    "id": "moyen-2",
@@ -39,6 +55,14 @@
    "version": 1,
    "count": 19,
    "file": "moyen-3.json"
+  },
+  {
+   "id": "moyen-4",
+   "title": "Moyen (20 grilles)",
+   "level": "moyen",
+   "version": 1,
+   "count": 20,
+   "file": "moyen-4.json"
   }
  ]
 }
