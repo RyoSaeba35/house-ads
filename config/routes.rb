@@ -19,6 +19,11 @@ Rails.application.routes.draw do
   end
   match "api/*path", to: "api/base#preflight", via: :options
 
+  # Puzzle packs moved to the games server (Kotoba API). Keeps Fléchéo builds
+  # that still use ads.galernestudio.com/packs/... working. Static files in
+  # public/packs would win over this route, so that folder must stay deleted.
+  get "packs/*path", to: redirect("https://games.galernestudio.com/packs/%{path}"), format: false
+
   # Tracked click redirect
   get "r/:id", to: "clicks#show", as: :click
 
